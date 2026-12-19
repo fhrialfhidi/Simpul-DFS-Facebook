@@ -1,3 +1,8 @@
+# Anggota Kelompok 
+- Ahmad Kayla Wirananda     103012530029
+- Fahri Al Fahidi Husni     103012530066
+- Renanda Dava Putra Rasyid 103012500212
+
 # Simpul — Laboratorium DFS
 
 Aplikasi tugas besar Analisis Kompleksitas Algoritma untuk topik 164, Depth-First Search pada Graf. Web membandingkan pencarian jalur pertemanan menggunakan DFS iteratif dan DFS rekursif.
