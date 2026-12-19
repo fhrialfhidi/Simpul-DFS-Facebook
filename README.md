@@ -1,7 +1,8 @@
-# Anggota Kelompok 
+# Anggota Kelompok kingkong 123 ahay
 - Ahmad Kayla Wirananda     103012530029
 - Fahri Al Fahidi Husni     103012530066
 - Renanda Dava Putra Rasyid 103012500212
+
 
 # Simpul — Laboratorium DFS
 
