@@ -11,6 +11,9 @@ Aplikasi tugas besar Analisis Kompleksitas Algoritma untuk topik 164, Depth-Firs
 
 Ekstrak ZIP terlebih dahulu, kemudian buka folder hasil ekstraksi di VS Code. Buka index.html di Edge, Chrome atau Firefox. Seluruh kode dan dataset ada di dalam folder. Kamu juga bisa menjalankannya dengan Live Server. Untuk hosting statis, unggah index.html beserta seluruh berkas dan folder yang menyertainya.
 
+
+
+
 ## Urutan belajar
 
 1. Buka **Kode & hitungan**. Ikuti contoh akun 2 ke 28, lalu tekan **Buka contoh di eksplorasi**. Empat akun dikunjungi, lima entri tetangga dibaca, dan tiga relasi membentuk jalur.
