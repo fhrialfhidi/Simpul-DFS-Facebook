@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Telusuri jalur pertemanan Facebook dan ukur kinerja dua implementasi Depth-First Search pada dataset Stanford SNAP.">
+<meta name="theme-color" content="#103c37"><title>Simpul · Laboratorium DFS</title>
+<link rel="icon" href="simpul.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+<script src="data/facebook.js" defer></script><script src="dfs.js" defer></script><script src="app.js" defer></script><script src="benchmark.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Langsung ke konten</a>
+<div class="shell">
+<aside class="rail">
+<a class="brand" href="#eksplorasi"><img src="simpul.svg" width="37" height="37" alt=""><span>Simpul</span></a>
+<nav aria-label="Navigasi utama">
+<a href="#eksplorasi" data-nav="eksplorasi"><i data-icon="graph"></i><span>Eksplorasi graf</span></a>
+<a href="#pengujian" data-nav="pengujian"><i data-icon="chart"></i><span>Uji kinerja</span></a>
+<a href="#panduan" data-nav="panduan"><i data-icon="book"></i><span>Kode &amp; hitungan</span></a>
+<a href="#studi" data-nav="studi"><i data-icon="layers"></i><span>Studi kasus</span></a>
+</nav>
+<div class="rail-foot"><i data-icon="database"></i><div><b>Stanford SNAP</b><small>Facebook Ego Network</small></div></div>
+</aside>
+<main id="main" tabindex="-1">
+<header class="topbar"><span>Laboratorium algoritma <span class="slash">/</span> <b id="crumb">Eksplorasi graf</b></span><span class="course"><i data-icon="cap"></i>Tugas Besar AKA</span></header>
+<div class="content">
+<section data-page="eksplorasi">
+<div class="page-title"><div><h1>Eksplorasi graf</h1><p>Telusuri jalur pertemanan dua akun Facebook dengan Depth-First Search.</p></div></div>
+<div class="explorer">
+<section class="card network-card" aria-labelledby="graph-title">
+<div class="card-head"><div><h2 id="graph-title"><i data-icon="graph"></i>Peta jaringan</h2><p id="graph-caption"></p></div><button class="icon-btn" id="expand" aria-label="Perbesar peta jaringan" title="Perbesar peta"><i data-icon="expand"></i></button></div>
+<div class="map" id="map"></div>
+<div class="legend"><span><i class="dot start"></i>Asal</span><span><i class="dot target"></i>Tujuan</span><span><i class="stroke"></i>Jalur DFS</span><span><i class="dot neutral"></i>Akun lain</span></div>
+</section>
+<section class="card params"><div class="card-head"><h2><i data-icon="sliders"></i>Parameter</h2></div>
+<form id="search"><fieldset><legend>Algoritma</legend><div class="seg"><label><input type="radio" name="mode" value="iterative" checked><span>Iteratif</span></label><label><input type="radio" name="mode" value="recursive"><span>Rekursif</span></label></div></fieldset>
+<label>Ukuran input<select id="scope"><option value="demo">Sampel demo · 14 akun</option><option value="custom">Tentukan jumlah akun</option><option value="full">Dataset lengkap · 4.039 akun</option></select></label>
+<label id="size-label" hidden>Jumlah akun (V)<input type="number" id="size" min="1" max="4039" step="1" value="100"></label>
+<div class="pair"><label>Akun asal<span id="start-field"></span></label><label>Akun tujuan<span id="end-field"></span></label></div>
+<p class="hint" id="id-hint"></p><button type="submit" class="primary"><i data-icon="play"></i>Jalankan DFS</button><p class="error" role="alert" id="search-error" hidden></p>
+</form></section></div>
+<section class="card result" aria-labelledby="result-title"><div class="card-head"><h2 id="result-title"><i data-icon="route"></i>Hasil pencarian</h2><span id="found" class="pill"></span></div>
+<div id="result-body" aria-live="polite"></div></section>
+<section class="card trace"><div class="card-head"><div><h2><i data-icon="list"></i>Tabel langkah</h2><p id="trace-caption"></p></div></div>
+<div class="table-wrap"><table><thead><tr><th>Langkah</th><th>Akun</th><th>Aksi DFS</th><th>Kedalaman</th><th>Cek tetangga ∑</th></tr></thead><tbody id="trace-rows"></tbody></table></div><div class="pager"><span id="trace-range"></span><div><button id="prev" class="quiet">Sebelumnya</button><button id="next" class="quiet">Berikutnya</button></div></div></section>
+</section>
+<section data-page="pengujian" hidden>
+<div class="page-title"><div><h1>Uji kinerja</h1><p>Bandingkan waktu pencarian iteratif dan rekursif pada beberapa ukuran graf.</p></div></div>
+<section class="card"><div class="card-head"><h2><i data-icon="sliders"></i>Parameter pengujian</h2></div>
+<form id="bench" class="bench-form"><label>Jumlah akun per pengujian (V)<input id="sizes" value="10, 100, 500, 1.000, 2.000, 4.039" required><small>Pisahkan dengan koma. Pilih 1–4.039 akun per ukuran.</small></label><label>Skenario<select id="scenario"><option value="end">Target ID terakhir</option><option value="same">Asal = tujuan</option><option value="deep">Target terakhir dikunjungi DFS</option></select></label><button class="primary" type="submit" id="bench-run"><i data-icon="play"></i>Ukur waktu</button></form>
+<p class="bench-note" id="method"></p><p class="error" role="alert" id="bench-error" hidden></p></section>
+<section class="card"><div class="card-head"><div><h2><i data-icon="chart"></i>Grafik waktu eksekusi</h2><p>Median waktu per pencarian (ms) terhadap jumlah akun.</p></div></div><div id="plot" aria-live="polite"></div></section>
+<section class="card"><div class="card-head"><div><h2><i data-icon="list"></i>Hasil pengukuran</h2><p id="bench-state" role="status">Jalankan pengujian untuk mengisi tabel.</p></div><button class="quiet" type="button" id="export" disabled>Unduh CSV</button></div><div class="table-wrap"><table><thead><tr><th>V</th><th>E</th><th>Asal → tujuan</th><th>Akun dikunjungi</th><th>Cek tetangga</th><th>Iteratif (ms)</th><th>Rekursif (ms)</th></tr></thead><tbody id="bench-rows"></tbody></table></div><div class="notes" id="bench-analysis"></div></section>
+</section>
+<section data-page="panduan" hidden><div class="page-title"><div><h1>Kode &amp; hitungan</h1><p>Ikuti satu pencarian dengan tangan, lalu cocokkan hasilnya dengan kode yang berjalan.</p></div></div>
+<section class="card prose"><h2>Menelusuri akun 2 ke akun 28</h2><p>Gunakan sampel demo 14 akun. Tetangga selalu diproses dari ID terkecil. Hitung satu pemeriksaan setiap kali algoritma membaca satu entri tetangga, termasuk tetangga yang sudah dikunjungi.</p><div class="table-wrap"><table><thead><tr><th>Cek ke-</th><th>Entri dibaca</th><th>Keputusan</th><th>Jalur aktif</th></tr></thead><tbody>
+<tr><td>0</td><td>—</td><td>Mulai di 2</td><td>2</td></tr><tr><td>1</td><td>2 → 20</td><td>Masuk ke 20</td><td>2 → 20</td></tr><tr><td>2</td><td>20 → 2</td><td>2 sudah dikunjungi</td><td>2 → 20</td></tr><tr><td>3</td><td>20 → 14</td><td>Masuk ke 14</td><td>2 → 20 → 14</td></tr><tr><td>4</td><td>14 → 20</td><td>20 sudah dikunjungi</td><td>2 → 20 → 14</td></tr><tr><td>5</td><td>14 → 28</td><td>Tujuan ditemukan</td><td>2 → 20 → 14 → 28</td></tr></tbody></table></div>
+<p><strong>Hasilnya 4 akun dikunjungi, 5 entri tetangga diperiksa, dan 3 relasi pada jalur.</strong> Tabel langkah pada halaman eksplorasi mengelompokkan pemeriksaan tetangga di antara dua peristiwa masuk atau mundur.</p><button id="try-example" class="quiet">Buka contoh di eksplorasi</button></section>
+<section class="card prose"><h2>Dari jumlah operasi ke O(V + E)</h2><p><b>V</b> adalah jumlah akun pada input dan <b>E</b> jumlah relasi pertemanan unik. Jika satu relasi menghubungkan A dan B, daftar milik A memuat B dan daftar milik B memuat A.</p><div class="formula">∑ derajat(v) = 2E</div><p>Pada penelusuran penuh graf terhubung, DFS masuk ke V akun dan memeriksa 2E entri. Dengan konstanta biaya per operasi, T(V,E) = aV + b(2E) + c. Mengabaikan faktor konstan menghasilkan <strong>Θ(V + E)</strong> untuk penelusuran penuh. Pencarian satu target dapat berhenti lebih awal, sehingga batas atas kasus terburuknya <strong>O(V + E)</strong>.</p><p>Untuk rekursi, kerja lokal di simpul v sebanding dengan 1 + derajat(v). Jumlahkan kerja lokal seluruh panggilan yang benar-benar dijalankan. Penanda <code>visited</code> membuat satu akun hanya dimasuki sekali. Pada kasus terbaik, asal sama dengan tujuan, kedua versi selesai dalam Θ(1) sesudah graf tersedia. Rata-rata bergantung pada graf dan distribusi pasangan akun.</p><p>Memori tambahan saat tracing dimatikan adalah O(V) untuk himpunan kunjungan serta stack atau jalur aktif. Graf tersimpan sendiri memakai O(V + E). Pembentukan subgraf, tabel, dan gambar berlangsung di luar interval pengukuran.</p></section>
+<section class="card prose"><h2>Dua implementasi JavaScript</h2><p>DFS iteratif menyimpan akun dan posisi tetangga berikutnya pada stack. DFS rekursif menyimpan posisi loop pada setiap pemanggilan <code>visit</code>. Saat buntu, keduanya kembali ke percabangan terakhir. Hasilnya satu jalur yang sah; DFS tidak menjamin jalur terpendek.</p><details open><summary>DFS iteratif · stack eksplisit</summary><pre id="code-i"></pre></details><details><summary>DFS rekursif · pemanggilan fungsi</summary><pre id="code-r"></pre></details><p>Parameter <code>onStep</code> mengisi tabel saat eksplorasi. Pengujian waktu menjalankan fungsi yang sama tanpa perekaman langkah.</p></section></section>
+<section data-page="studi" hidden><div class="page-title"><div><h1>Studi kasus</h1><p>Topik 164 · Analisis Kompleksitas Algoritma</p></div></div><section class="card prose"><h2>Depth-First Search pada Graf</h2><dl class="facts"><dt>Nama</dt><dd>Depth-First Search (DFS) pada Graf</dd><dt>Kompleksitas</dt><dd>O(V + E) pada kasus terburuk dengan daftar ketetanggaan.</dd><dt>Domain studi</dt><dd>Media sosial</dd><dt>Dataset publik</dt><dd><a href="https://snap.stanford.edu/data/ego-Facebook.html" target="_blank" rel="noopener">Stanford SNAP · Facebook Ego Network</a></dd><dt>Deskripsi singkat</dt><dd>Memeriksa keterhubungan dua akun pengguna pada graf relasi pertemanan Facebook dengan mencari satu jalur relasi yang menghubungkan keduanya.</dd></dl></section>
+<section class="card prose"><h2>Bagaimana data dipakai?</h2><p>File <code>facebook_combined.txt.gz</code> memuat 88.234 pasangan ID anonim untuk 4.039 akun. Setiap baris menjadi satu relasi tak berarah. Daftar tetangga diurutkan sekali agar kedua implementasi mengunjungi tetangga dalam urutan yang sama.</p><p>Sampel demo mempertahankan semua relasi asli di antara 14 ID terpilih. Pada input numerik, N akun berarti ID 0 sampai N − 1 beserta semua relasi di antara mereka. Akun tanpa tetangga dalam potongan tersebut tetap dihitung. Dataset lengkap tersambung, sedangkan subgraf dapat terpisah.</p><p>Untuk membandingkan dua versi, gunakan graf, asal, dan tujuan yang sama. Jelaskan pengaruh jumlah entri tetangga yang benar-benar diperiksa ketika membahas grafik waktu.</p></section>
+<section class="card prose"><h2>Referensi</h2><ul><li>Stanford Network Analysis Project. <a href="https://snap.stanford.edu/data/ego-Facebook.html" target="_blank" rel="noopener">Social circles: Facebook</a>. J. McAuley dan J. Leskovec, <i>Learning to Discover Social Circles in Ego Networks</i>, 2012.</li><li>Materi AKA Telkom University tentang notasi asimtotik, analisis algoritma iteratif, analisis algoritma rekursif, serta kasus terbaik, rata-rata, dan terburuk.</li><li>Deskripsi Tugas Besar Analisis Kompleksitas Algoritma, semester ganjil 2026/2027.</li></ul></section></section>
+<footer>Simpul <span>·</span> Laboratorium Depth-First Search</footer></div></main></div>
+<dialog id="big-map"><div class="card-head"><h2>Peta jaringan</h2><button id="close-map" class="quiet">Tutup</button></div><div class="map" id="large-svg"></div></dialog>
+</body></html>
